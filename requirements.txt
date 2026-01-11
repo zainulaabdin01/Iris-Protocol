@@ -1,0 +1,5 @@
+# IRIS Protocol - Dependencies
+# Install with: pip install -r requirements.txt
+
+Pillow>=10.0.0
+customtkinter>=5.2.0
