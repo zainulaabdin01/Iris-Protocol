@@ -1,0 +1,6 @@
+/__pycache__/
+/iris_protocol/__pycache__
+
+*.pdf
+*.mp4
+*.enc

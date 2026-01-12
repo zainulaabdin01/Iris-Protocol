@@ -543,13 +543,19 @@ class IRISCipher:
         
         # Now set proper output path with extension
         if output_path is None:
-            base_name = input_path.stem
+            # Start from the original filename and strip a trailing ".enc" if present
+            base_name = input_path.name
             if base_name.endswith('.enc'):
-                base_name = base_name[:-4]
-            output_path = input_path.parent / f"{base_name}{extension}"
+                base_name = base_name[:-4]  # remove the trailing .enc only
+
+            # Avoid double extensions: only append if not already present
+            if extension and not base_name.lower().endswith(extension.lower()):
+                base_name = f"{base_name}{extension}"
+
+            output_path = input_path.parent / base_name
         else:
             output_path = Path(output_path)
-            if not output_path.suffix:
+            if not output_path.suffix and extension:
                 output_path = output_path.with_suffix(extension)
         
         # Handle file overwrite protection
