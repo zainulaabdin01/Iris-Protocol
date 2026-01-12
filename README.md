@@ -80,8 +80,8 @@ The protocol uses industry-standard cryptographic primitives:
 
 ```bash
 # If using git
-git clone <repository-url>
-cd Encryption
+git clone https://github.com/zainulaabdin01/Iris-Protocol
+cd Iris Protocol
 
 # Or download and extract the project
 ```
